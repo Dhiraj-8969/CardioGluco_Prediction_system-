@@ -4,15 +4,11 @@ const PredictionResult = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Example: location.state = { disease: "Diabetes", prediction: "High Risk", probability: 0.85 }
-  const { disease, prediction, probability } = location.state || {
-    disease: "Unknown",
-    prediction: "No Data",
-    probability: 0,
-  };
+  // // Example: location.state = { disease: "Diabetes", prediction: "High Risk", probability: 0.85 }
+  const result = location.state;
 
   // Dynamic styling based on prediction
-  const isRisk = prediction.toLowerCase().includes("risk");
+  const isRisk = result.prediction.toLowerCase().includes("risk");
   const bgColor = isRisk ? "bg-red-100" : "bg-green-100";
   const textColor = isRisk ? "text-red-600" : "text-green-600";
   const btnColor = isRisk
@@ -23,15 +19,15 @@ const PredictionResult = () => {
     <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-gray-100 to-gray-200">
       <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-xl text-center">
         <h1 className="text-3xl font-bold text-gray-700 mb-6">
-          {disease} Prediction Result
+          {result.disease} Prediction Result
         </h1>
 
         <div className={`${bgColor} p-6 rounded-xl shadow-md`}>
           <h2 className={`text-2xl font-bold ${textColor}`}>
-            {prediction === "No Risk" ? "✅ No Risk Detected" : "⚠️ High Risk Detected"}
+            {result.prediction === "No Risk" ? "✅ No Risk Detected" : "⚠️ High Risk Detected"}
           </h2>
           <p className="mt-3 text-gray-700">
-            Model confidence: <span className="font-semibold">{(probability * 100).toFixed(2)}%</span>
+            Model confidence: <span className="font-semibold">{(result.probability * 100).toFixed(2)}%</span>
           </p>
         </div>
 

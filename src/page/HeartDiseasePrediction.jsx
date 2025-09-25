@@ -1,21 +1,23 @@
+import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 
 const HeartDiseasePrediction = () => {
   const navigate = useNavigate()
   const [formData, setFormData] = useState({
     age: "",
     sex: "",
-    chestPainType: "",
-    restingBP: "",
-    cholesterol: "",
-    fastingBS: "",
-    restECG: "",
-    maxHR: "",
-    exerciseAngina: "",
+    cp: "",
+    trestbps: "",
+    chol: "",
+    fbs: "",
+    restecg: "",
+    thalach: "",
+    exang: "",
     oldpeak: "",
     slope: "",
-    majorVessels: "",
+    ca: "",
     thal: "",
   });
 
@@ -23,20 +25,15 @@ const HeartDiseasePrediction = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Replace with backend prediction later
-    const mockPrediction = "No Risk";
-    const mockProbability = 0.92;
-
-    navigate("/result", {
-      state: {
-        disease: "Heart Disease",
-        prediction: mockPrediction,
-        probability: mockProbability,
-      },
-    });
+    try {
+      const response = await axios.post("http://127.0.0.1:5000/predict/heart", formData);
+      const result = response.data;
+      navigate("/result", { state: result });
+    } catch (error) {
+      console.error("Error during prediction:", error);
+    }
   };
 
   return (
@@ -79,8 +76,8 @@ const HeartDiseasePrediction = () => {
           <div>
             <label className="block text-gray-600 mb-1">Chest Pain Type</label>
             <select
-              name="chestPainType"
-              value={formData.chestPainType}
+              name="cp"
+              value={formData.cp}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
             >
@@ -97,8 +94,8 @@ const HeartDiseasePrediction = () => {
             <label className="block text-gray-600 mb-1">Resting Blood Pressure</label>
             <input
               type="number"
-              name="restingBP"
-              value={formData.restingBP}
+              name="trestbps"
+              value={formData.trestbps}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="mmHg"
@@ -110,8 +107,8 @@ const HeartDiseasePrediction = () => {
             <label className="block text-gray-600 mb-1">Cholesterol</label>
             <input
               type="number"
-              name="cholesterol"
-              value={formData.cholesterol}
+              name="chol"
+              value={formData.chol}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="mg/dL"
@@ -122,8 +119,8 @@ const HeartDiseasePrediction = () => {
           <div>
             <label className="block text-gray-600 mb-1">Fasting Blood Sugar</label>
             <select
-              name="fastingBS"
-              value={formData.fastingBS}
+              name="fbs"
+              value={formData.fbs}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
             >
@@ -137,8 +134,8 @@ const HeartDiseasePrediction = () => {
           <div>
             <label className="block text-gray-600 mb-1">Resting ECG</label>
             <select
-              name="restECG"
-              value={formData.restECG}
+              name="restecg"
+              value={formData.restecg}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
             >
@@ -154,8 +151,8 @@ const HeartDiseasePrediction = () => {
             <label className="block text-gray-600 mb-1">Max Heart Rate</label>
             <input
               type="number"
-              name="maxHR"
-              value={formData.maxHR}
+              name="thalach"
+              value={formData.thalach}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="bpm"
@@ -166,8 +163,8 @@ const HeartDiseasePrediction = () => {
           <div>
             <label className="block text-gray-600 mb-1">Exercise Angina</label>
             <select
-              name="exerciseAngina"
-              value={formData.exerciseAngina}
+              name="exang"
+              value={formData.exang}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
             >
@@ -212,8 +209,8 @@ const HeartDiseasePrediction = () => {
             <label className="block text-gray-600 mb-1">Major Vessels (0–3)</label>
             <input
               type="number"
-              name="majorVessels"
-              value={formData.majorVessels}
+              name="ca"
+              value={formData.ca}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="0–3"

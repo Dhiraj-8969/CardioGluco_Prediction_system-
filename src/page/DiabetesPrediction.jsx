@@ -1,37 +1,34 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const DiabetesPrediction = () => {
   const navigate = useNavigate()
   const [formData, setFormData] = useState({
-    pregnancies: "",
-    glucose: "",
-    bloodPressure: "",
-    skinThickness: "",
-    insulin: "",
-    bmi: "",
-    diabetesPedigree: "",
-    age: "",
+    Pregnancies: "",
+    Glucose: "",
+    BloodPressure: "",
+    SkinThickness: "",
+    Insulin: "",
+    BMI: "",
+    DiabetesPedigreeFunction: "",
+    Age: "",
   });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Replace with backend prediction later
-    const mockPrediction = "No Risk";
-    const mockProbability = 0.92;
-
-    navigate("/result", {
-      state: {
-        disease: "Heart Disease",
-        prediction: mockPrediction,
-        probability: mockProbability,
-      },
-    });
+    try {
+      const response = await axios.post("http://127.0.0.1:5000/predict/diabetes", formData);
+      const result = response.data;
+      navigate("/result", { state: result });
+    } catch (error) {
+      console.error("Error during prediction:", error);
+    }
   };
 
   return (
@@ -46,8 +43,8 @@ const DiabetesPrediction = () => {
             <label className="block text-gray-600 mb-1">Pregnancies</label>
             <input
               type="number"
-              name="pregnancies"
-              value={formData.pregnancies}
+              name="Pregnancies"
+              value={formData.Pregnancies}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               placeholder="Number of pregnancies"
@@ -59,8 +56,8 @@ const DiabetesPrediction = () => {
             <label className="block text-gray-600 mb-1">Glucose Level</label>
             <input
               type="number"
-              name="glucose"
-              value={formData.glucose}
+              name="Glucose"
+              value={formData.Glucose}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               placeholder="Glucose level (mg/dL)"
@@ -72,8 +69,8 @@ const DiabetesPrediction = () => {
             <label className="block text-gray-600 mb-1">Blood Pressure</label>
             <input
               type="number"
-              name="bloodPressure"
-              value={formData.bloodPressure}
+              name="BloodPressure"
+              value={formData.BloodPressure}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               placeholder="Blood pressure (mmHg)"
@@ -85,8 +82,8 @@ const DiabetesPrediction = () => {
             <label className="block text-gray-600 mb-1">Skin Thickness</label>
             <input
               type="number"
-              name="skinThickness"
-              value={formData.skinThickness}
+              name="SkinThickness"
+              value={formData.SkinThickness}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               placeholder="Skin thickness (mm)"
@@ -98,8 +95,8 @@ const DiabetesPrediction = () => {
             <label className="block text-gray-600 mb-1">Insulin</label>
             <input
               type="number"
-              name="insulin"
-              value={formData.insulin}
+              name="Insulin"
+              value={formData.Insulin}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               placeholder="Insulin level"
@@ -111,8 +108,8 @@ const DiabetesPrediction = () => {
             <label className="block text-gray-600 mb-1">BMI</label>
             <input
               type="number"
-              name="bmi"
-              value={formData.bmi}
+              name="BMI"
+              value={formData.BMI}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               placeholder="Body Mass Index"
@@ -127,8 +124,8 @@ const DiabetesPrediction = () => {
             <input
               type="number"
               step="0.01"
-              name="diabetesPedigree"
-              value={formData.diabetesPedigree}
+              name="DiabetesPedigreeFunction"
+              value={formData.DiabetesPedigreeFunction}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               placeholder="Genetic risk factor"
@@ -140,8 +137,8 @@ const DiabetesPrediction = () => {
             <label className="block text-gray-600 mb-1">Age</label>
             <input
               type="number"
-              name="age"
-              value={formData.age}
+              name="Age"
+              value={formData.Age}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               placeholder="Enter age"
