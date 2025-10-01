@@ -32,7 +32,7 @@ const PredictionResult = () => {
         </div>
 
         {/* Suggestions */}
-        <div className="mt-6 text-left">
+        {/* <div className="mt-6 text-left">
           <h3 className="text-lg font-semibold text-gray-700 mb-2">
             Health Suggestions:
           </h3>
@@ -49,8 +49,16 @@ const PredictionResult = () => {
               <li>Stay active and exercise regularly.</li>
               <li>Go for routine health check-ups.</li>
             </ul>
-          )}
-        </div>
+          )}  alert("Report sent to Doctor!")
+        </div> */}
+        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+          <button
+            onClick={() => { alert("Report sent to Doctor!"); window.print(); }}
+            className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded-xl transition"
+          >
+            Send report to Doctor
+          </button>
+          </div>
 
         {/* Buttons */}
         <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">

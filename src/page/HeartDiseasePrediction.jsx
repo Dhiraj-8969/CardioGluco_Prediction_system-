@@ -53,13 +53,15 @@ const HeartDiseasePrediction = () => {
               value={formData.age}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
-              placeholder="Enter age"
+              placeholder="Enter age (0-120 years)"
+              min={0}
+              max={120}
             />
           </div>
 
-          {/* Sex */}
+          {/* Gender */}
           <div>
-            <label className="block text-gray-600 mb-1">Sex</label>
+            <label className="block text-gray-600 mb-1">Gender</label>
             <select
               name="sex"
               value={formData.sex}
@@ -98,7 +100,9 @@ const HeartDiseasePrediction = () => {
               value={formData.trestbps}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
-              placeholder="mmHg"
+              placeholder="60-250 mmHg"
+              min={60}
+              max={250}
             />
           </div>
 
@@ -111,7 +115,9 @@ const HeartDiseasePrediction = () => {
               value={formData.chol}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
-              placeholder="mg/dL"
+              placeholder="100-600 mg/dL"
+              min={100}
+              max={600}
             />
           </div>
 
@@ -155,7 +161,9 @@ const HeartDiseasePrediction = () => {
               value={formData.thalach}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
-              placeholder="bpm"
+              placeholder="30-220 bpm"
+              min={30}
+              max={220}
             />
           </div>
 
@@ -184,13 +192,15 @@ const HeartDiseasePrediction = () => {
               value={formData.oldpeak}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
-              placeholder="Enter value"
+              placeholder="Enter value (0.0-6.0)"
+              min={0}
+              max={6}
             />
           </div>
 
           {/* Slope */}
           <div>
-            <label className="block text-gray-600 mb-1">Slope</label>
+            <label className="block text-gray-600 mb-1">Slope (ST Segment)</label>
             <select
               name="slope"
               value={formData.slope}
@@ -214,6 +224,8 @@ const HeartDiseasePrediction = () => {
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="0–3"
+              min={0}
+              max={3}
             />
           </div>
 
