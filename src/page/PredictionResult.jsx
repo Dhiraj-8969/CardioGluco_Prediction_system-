@@ -1,79 +1,157 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useContext, useState } from "react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import { AppContext } from "../context/AppContext";
 
 const PredictionResult = () => {
-  const location = useLocation();
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState(""); // ✅ You missed this state
   const navigate = useNavigate();
+  const { patient, result, url } = useContext(AppContext);
 
-  // // Example: location.state = { disease: "Diabetes", prediction: "High Risk", probability: 0.85 }
-  const result = location.state;
-
-  // Dynamic styling based on prediction
-  const isRisk = result.prediction.toLowerCase().includes("risk");
+  // 🧠 Dynamic styling
+  const isRisk = result.prediction?.toLowerCase().includes("risk");
   const bgColor = isRisk ? "bg-red-100" : "bg-green-100";
   const textColor = isRisk ? "text-red-600" : "text-green-600";
   const btnColor = isRisk
     ? "bg-red-500 hover:bg-red-600"
     : "bg-green-500 hover:bg-green-600";
 
-  return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-gray-100 to-gray-200">
-      <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-xl text-center">
-        <h1 className="text-3xl font-bold text-gray-700 mb-6">
-          {result.disease} Prediction Result
-        </h1>
+  // 📊 Chart data
+  const chartData = [
+    { name: "No Risk", Probability: (1 - result.probability) * 100 },
+    { name: "High Risk", Probability: result.probability * 100 },
+  ];
 
-        <div className={`${bgColor} p-6 rounded-xl shadow-md`}>
-          <h2 className={`text-2xl font-bold ${textColor}`}>
-            {result.prediction === "No Risk" ? "✅ No Risk Detected" : "⚠️ High Risk Detected"}
+  // 📤 Send Report to Doctor
+  const handleSendReport = async () => {
+    setLoading(true);
+    try {
+      const res = await axios.post(`${url}/save-result`, {
+        name: patient.name,
+        mobile: patient.mobile,
+        address: patient.address,
+        disease: result.disease,
+        prediction: result.prediction,
+        probability: result.probability,
+      });
+
+      setMessage(res.data.message || "Report sent successfully!");
+    } catch (error) {
+      console.error(error);
+      setMessage("❌ Error sending report. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-gray-100 to-gray-200 px-4">
+      <div className="bg-white shadow-2xl rounded-3xl p-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-10 transition-all">
+
+        {/* 📊 Left Column — Graph */}
+        <div className="bg-gradient-to-r from-blue-50 via-indigo-50 to-pink-50 p-6 rounded-2xl shadow-xl border border-gray-200 transition-transform transform hover:scale-[1.02] hover:shadow-2xl duration-300">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center justify-center gap-4">
+            <span className="text-blue-500">📊</span> Prediction Confidence
           </h2>
-          <p className="mt-3 text-gray-700">
-            Model confidence: <span className="font-semibold">{(result.probability * 100).toFixed(2)}%</span>
+          <p className="text-gray-600 text-center mb-6">
+            Model confidence levels (in %)
           </p>
+
+          <div className="bg-white rounded-xl p-4 shadow-inner">
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart
+                data={chartData}
+                margin={{ top: 20, right: 30, left: 0, bottom: 10 }}
+              >
+                <defs>
+                  <linearGradient id="barColor" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.9} />
+                    <stop offset="95%" stopColor="#60a5fa" stopOpacity={0.6} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" tick={{ fill: "#4b5563", fontSize: 12 }} />
+                <YAxis domain={[0, 100]} tick={{ fill: "#4b5563", fontSize: 12 }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#f9fafb",
+                    borderRadius: "10px",
+                    border: "1px solid #e5e7eb",
+                  }}
+                />
+                <Legend />
+                <Bar
+                  dataKey="Probability"
+                  fill="url(#barColor)"
+                  barSize={45}
+                  radius={[10, 10, 0, 0]}
+                  animationDuration={1200}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
-        {/* Suggestions */}
-        {/* <div className="mt-6 text-left">
-          <h3 className="text-lg font-semibold text-gray-700 mb-2">
-            Health Suggestions:
-          </h3>
-          {isRisk ? (
-            <ul className="list-disc list-inside text-gray-600 space-y-1">
-              <li>Consult a doctor for further diagnosis.</li>
-              <li>Maintain a healthy diet (low sugar, low fat).</li>
-              <li>Exercise regularly (30 min daily walk).</li>
-              <li>Monitor blood pressure and glucose levels.</li>
-            </ul>
-          ) : (
-            <ul className="list-disc list-inside text-gray-600 space-y-1">
-              <li>Continue your healthy lifestyle.</li>
-              <li>Stay active and exercise regularly.</li>
-              <li>Go for routine health check-ups.</li>
-            </ul>
-          )}  alert("Report sent to Doctor!")
-        </div> */}
-        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-          <button
-            onClick={() => { alert("Report sent to Doctor!"); window.print(); }}
-            className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded-xl transition"
-          >
-            Send report to Doctor
-          </button>
+        {/* 🧠 Right Column — Prediction + Actions */}
+        <div className="flex flex-col items-center justify-center text-center space-y-8">
+          <h1 className="text-3xl font-bold text-gray-700">
+            {result.disease} Prediction Result
+          </h1>
+
+          <div className={`${bgColor} p-6 rounded-xl shadow-md w-full`}>
+            <h2 className={`text-2xl font-bold ${textColor}`}>
+              {result.prediction === "No Risk"
+                ? "✅ No Risk Detected"
+                : "⚠️ High Risk Detected"}
+            </h2>
+            <p className="mt-3 text-gray-700">
+              Model confidence:{" "}
+              <span className="font-semibold">
+                {(result.probability * 100).toFixed(2)}%
+              </span>
+            </p>
           </div>
 
-        {/* Buttons */}
-        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+          {/* 📤 Send Report */}
           <button
-            onClick={() => navigate(-1)}
-            className="bg-gray-500 hover:bg-gray-600 text-white py-2 px-6 rounded-xl transition"
+            onClick={handleSendReport}
+            disabled={loading}
+            className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded-xl transition shadow-md"
           >
-            🔙 Go Back
+            {loading ? "Sending..." : "📤 Send Report to Doctor"}
           </button>
-          <button
-            onClick={() => navigate("/")}
-            className={`${btnColor} text-white py-2 px-6 rounded-xl transition`}
-          >
-            🏠 Home
-          </button>
+
+          {/* ✅ Show Response Message */}
+          {message && (
+            <p className="text-sm text-gray-700 font-medium">{message}</p>
+          )}
+
+          {/* 🔘 Navigation Buttons */}
+          <div className="flex flex-col sm:flex-row justify-center gap-4 w-full">
+            <button
+              onClick={() => navigate(-1)}
+              className="bg-gray-500 hover:bg-gray-600 text-white py-2 px-6 rounded-xl transition w-full sm:w-auto"
+            >
+              🔙 Go Back
+            </button>
+            <button
+              onClick={() => navigate("/")}
+              className={`${btnColor} text-white py-2 px-6 rounded-xl transition w-full sm:w-auto`}
+            >
+              🏠 Home
+            </button>
+          </div>
         </div>
       </div>
     </div>

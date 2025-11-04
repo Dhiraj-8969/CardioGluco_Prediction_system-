@@ -1,9 +1,12 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useContext, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
+import bgImage from "../assets/bgimage.jpg"; // 🖼️ add your background image here
+import { AppContext } from "../context/AppContext";
 
 const DiabetesPrediction = () => {
   const navigate = useNavigate();
+  const { patient, setResult, url} = useContext(AppContext);
   const [sex, setSex] = useState("");
   const [formData, setFormData] = useState({
     Pregnancies: "",
@@ -16,10 +19,12 @@ const DiabetesPrediction = () => {
     Age: "",
   });
 
+  // Handle input change
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // Submit handler
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -31,11 +36,12 @@ const DiabetesPrediction = () => {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:5000/predict/diabetes",
+        `${url}/predict/diabetes`,
         finalData
       );
       const result = response.data;
-      navigate("/result", { state: result });
+      setResult(result);
+      navigate("/result");
     } catch (error) {
       console.error("Error during prediction:", error);
       alert("Prediction failed. Please try again.");
@@ -43,20 +49,37 @@ const DiabetesPrediction = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-100 to-blue-200">
-      <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-lg">
-        <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">
-          Diabetes Prediction
+    <div
+      className="min-h-screen bg-cover bg-center flex items-center justify-center py-10 px-5"
+      style={{ backgroundImage: `url(${bgImage})` }}
+    >
+      <div className="bg-transparent bg-opacity-90 shadow-2xl rounded-3xl p-10 w-full max-w-4xl">
+        {/* 🧍 Patient Details Section */}
+        {patient && (
+          <div className="mb-8 p-5 border border-blue-300 rounded-xl bg-blue-50">
+            <h2 className="text-2xl font-bold text-blue-700 mb-3">
+              Patient Details
+            </h2>
+            <p><span className="font-semibold">Name:</span> {patient.name}</p>
+            <p><span className="font-semibold">Mobile:</span> {patient.mobile}</p>
+            <p><span className="font-semibold">Address:</span> {patient.address}</p>
+          </div>
+        )}
+
+        {/* 🧪 Diabetes Prediction Form */}
+        <h1 className="text-3xl font-bold text-center text-blue-700 mb-6">
+          Diabetes Prediction Form
         </h1>
-        <form onSubmit={handleSubmit} className="space-y-4">
+
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Gender */}
           <div>
-            <label className="block text-gray-600 mb-1">Gender</label>
+            <label className="block text-gray-600 mb-1 font-semibold">Gender</label>
             <select
               name="sex"
               value={sex}
               onChange={(e) => setSex(e.target.value)}
-              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
+              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               required
             >
               <option value="">Select</option>
@@ -65,146 +88,56 @@ const DiabetesPrediction = () => {
             </select>
           </div>
 
-          {/* Pregnancies (only for female) */}
+          {/* Pregnancies */}
           {sex === "1" && (
             <div>
-              <label className="block text-gray-600 mb-1">Pregnancies</label>
+              <label className="block text-gray-600 mb-1 font-semibold">Pregnancies</label>
               <input
                 type="number"
                 name="Pregnancies"
                 value={formData.Pregnancies}
                 onChange={handleChange}
                 className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-                placeholder="Number of pregnancies (0-15)"
+                placeholder="0-15"
                 min={0}
                 max={15}
               />
             </div>
           )}
 
-          {/* Glucose */}
-          <div>
-            <label className="block text-gray-600 mb-1">Glucose Level</label>
-            <input
-              type="number"
-              name="Glucose"
-              value={formData.Glucose}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Glucose level (20-600 mg/dL)"
-              min={20}
-              max={600}
-              required
-            />
-          </div>
-
-          {/* Blood Pressure */}
-          <div>
-            <label className="block text-gray-600 mb-1">Blood Pressure</label>
-            <input
-              type="number"
-              name="BloodPressure"
-              value={formData.BloodPressure}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Blood pressure (40-250 mmHg)"
-              min={40}
-              max={250}
-              required
-            />
-          </div>
-
-          {/* Skin Thickness */}
-          <div>
-            <label className="block text-gray-600 mb-1">Skin Thickness</label>
-            <input
-              type="number"
-              name="SkinThickness"
-              value={formData.SkinThickness}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Skin thickness (5-80 mm)"
-              min={5}
-              max={80}
-              required
-            />
-          </div>
-
-          {/* Insulin */}
-          <div>
-            <label className="block text-gray-600 mb-1">Insulin</label>
-            <input
-              type="number"
-              name="Insulin"
-              value={formData.Insulin}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Insulin level (0-300 µU/mL)"
-              min={0}
-              max={300}
-              required
-            />
-          </div>
-
-          {/* BMI */}
-          <div>
-            <label className="block text-gray-600 mb-1">BMI</label>
-            <input
-              type="number"
-              name="BMI"
-              value={formData.BMI}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Body Mass Index (10-70)"
-              min={10}
-              max={70}
-              step="0.1"
-              required
-            />
-          </div>
-
-          {/* Diabetes Pedigree Function */}
-          <div>
-            <label className="block text-gray-600 mb-1">
-              Diabetes Pedigree Function
-            </label>
-            <input
-              type="number"
-              step="0.01"
-              name="DiabetesPedigreeFunction"
-              value={formData.DiabetesPedigreeFunction}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Genetic risk factor (0.0-2.5)"
-              min={0}
-              max={2.5}
-              required
-            />
-          </div>
-
-          {/* Age */}
-          <div>
-            <label className="block text-gray-600 mb-1">Age</label>
-            <input
-              type="number"
-              name="Age"
-              value={formData.Age}
-              onChange={handleChange}
-              className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Enter age (0-120 years)"
-              min={0}
-              max={120}
-              required
-            />
-          </div>
+          {/* Other fields */}
+          {[
+            { label: "Glucose Level", name: "Glucose", placeholder: "20-600 mg/dL" },
+            { label: "Blood Pressure", name: "BloodPressure", placeholder: "40-250 mmHg" },
+            { label: "Skin Thickness", name: "SkinThickness", placeholder: "5-80 mm" },
+            { label: "Insulin", name: "Insulin", placeholder: "0-300 µU/mL" },
+            { label: "BMI", name: "BMI", placeholder: "10-70" },
+            { label: "Diabetes Pedigree Function", name: "DiabetesPedigreeFunction", placeholder: "0.0-2.5" },
+            { label: "Age", name: "Age", placeholder: "0-120 years" },
+          ].map((item, idx) => (
+            <div key={idx}>
+              <label className="block text-gray-600 mb-1 font-semibold">{item.label}</label>
+              <input
+                type="number"
+                name={item.name}
+                value={formData[item.name]}
+                onChange={handleChange}
+                className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
+                placeholder={item.placeholder}
+                required
+              />
+            </div>
+          ))}
 
           {/* Submit Button */}
-          <button
-            type="submit"
-            className="w-full bg-blue-500 text-white font-semibold py-3 rounded-xl hover:bg-blue-600 transition duration-300 shadow-md"
-          >
-            Predict Diabetes
-          </button>
+          <div className="col-span-1 md:col-span-2">
+            <button
+              type="submit"
+              className="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition duration-300 shadow-md"
+            >
+              🔍 Predict Diabetes
+            </button>
+          </div>
         </form>
       </div>
     </div>
