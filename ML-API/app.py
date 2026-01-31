@@ -72,6 +72,7 @@ def save_result():
         "disease": data.get("disease"),
         "prediction": data.get("prediction"),
         "probability": data.get("probability"),
+        "formData": data.get("formData"),
         "timestamp": datetime.datetime.now()
     }
 

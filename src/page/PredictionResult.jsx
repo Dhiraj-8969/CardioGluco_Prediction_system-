@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useContext, useState } from "react";
+import bgimage from "../assets/bgimage.jpg";
 import {
   BarChart,
   Bar,
@@ -17,7 +18,7 @@ const PredictionResult = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(""); // ✅ You missed this state
   const navigate = useNavigate();
-  const { patient, result, url } = useContext(AppContext);
+  const { patient, result, url, DiabetesFormData, HeartFormData} = useContext(AppContext);
 
   // 🧠 Dynamic styling
   const isRisk = result.prediction?.toLowerCase().includes("risk");
@@ -44,6 +45,7 @@ const PredictionResult = () => {
         disease: result.disease,
         prediction: result.prediction,
         probability: result.probability,
+        formData: result.disease === "Diabetes" ? DiabetesFormData : HeartFormData,
       });
 
       setMessage(res.data.message || "Report sent successfully!");
@@ -56,8 +58,8 @@ const PredictionResult = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-gray-100 to-gray-200 px-4">
-      <div className="bg-white shadow-2xl rounded-3xl p-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-10 transition-all">
+    <div className="flex items-center justify-center min-h-screen bg-cover bg-center px-4" style={{ backgroundImage: `url(${bgimage})` }}>
+      <div className="bg-transparent shadow-2xl rounded-3xl p-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-10 transition-all backdrop-blur-md">
 
         {/* 📊 Left Column — Graph */}
         <div className="bg-gradient-to-r from-blue-50 via-indigo-50 to-pink-50 p-6 rounded-2xl shadow-xl border border-gray-200 transition-transform transform hover:scale-[1.02] hover:shadow-2xl duration-300">

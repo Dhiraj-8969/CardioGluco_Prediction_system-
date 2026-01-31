@@ -1,8 +1,9 @@
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import DoctorImg from "../assets/doctor.png"; 
+import DoctorImg from "../assets/doctor.png";
 import { AppContext } from "../context/AppContext";
+import bgimage from "../assets/bgimage.jpg";
 
 const DoctorLogin = () => {
   const [doctor, setDoctor] = useState({ doctorId: "", password: "" });
@@ -21,7 +22,6 @@ const DoctorLogin = () => {
     e.preventDefault();
     setLoading(true);
     setError("");
-
     try {
       const res = await axios.post(`${url}/doctor-login`, doctor);
 
@@ -40,12 +40,12 @@ const DoctorLogin = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 px-4">
-      <div className="bg-white shadow-2xl rounded-3xl p-10 w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-10">
+    <div className="flex items-center justify-center min-h-screen bg-cover bg-center px-4" style={{ backgroundImage: `url(${bgimage})` }}>
+      <div className="bg-transparent shadow-2xl rounded-3xl p-15 w-full max-w-6xl max-h-4xl grid grid-cols-1 md:grid-cols-2 gap-10 backdrop-blur-2xl">
 
         {/* 🩺 Left Side - Image */}
         <div className="flex items-center justify-center">
-          <img src={DoctorImg} alt="Doctor" className="w-90 h-auto" />
+          <img src={DoctorImg} alt="Doctor" className="w-110 h-100" />
         </div>
 
         {/* 🔐 Right Side - Login Form */}

@@ -6,22 +6,13 @@ import { AppContext } from "../context/AppContext";
 
 const DiabetesPrediction = () => {
   const navigate = useNavigate();
-  const { patient, setResult, url} = useContext(AppContext);
+  const { patient, setResult, url, DiabetesFormData, setDiabetesFormData } = useContext(AppContext);
   const [sex, setSex] = useState("");
-  const [formData, setFormData] = useState({
-    Pregnancies: "",
-    Glucose: "",
-    BloodPressure: "",
-    SkinThickness: "",
-    Insulin: "",
-    BMI: "",
-    DiabetesPedigreeFunction: "",
-    Age: "",
-  });
+  
 
   // Handle input change
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setDiabetesFormData({ ...DiabetesFormData, [e.target.name]: e.target.value });
   };
 
   // Submit handler
@@ -30,8 +21,8 @@ const DiabetesPrediction = () => {
 
     // If male, force Pregnancies = 0
     const finalData = {
-      ...formData,
-      Pregnancies: sex === "0" ? 0 : formData.Pregnancies,
+      ...DiabetesFormData,
+      Pregnancies: sex === "0" ? 0 : DiabetesFormData.Pregnancies,
     };
 
     try {
@@ -95,7 +86,7 @@ const DiabetesPrediction = () => {
               <input
                 type="number"
                 name="Pregnancies"
-                value={formData.Pregnancies}
+                value={DiabetesFormData.Pregnancies}
                 onChange={handleChange}
                 className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
                 placeholder="0-15"
@@ -120,7 +111,7 @@ const DiabetesPrediction = () => {
               <input
                 type="number"
                 name={item.name}
-                value={formData[item.name]}
+                value={DiabetesFormData[item.name]}
                 onChange={handleChange}
                 className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
                 placeholder={item.placeholder}

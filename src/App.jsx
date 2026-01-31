@@ -4,7 +4,7 @@ import Home from './page/Home'
 import HeartDiseasePrediction from './page/HeartDiseasePrediction'
 import NotFound from './page/NotFound'
 import PredictionResult from './page/PredictionResult'
-import DoctorDashboard from './page/DoctorDashboard'
+import DoctorDashboard from './page/DoctorDashboard/DoctorDashboard'
 import DoctorLogin from './page/DoctorLogin'
 import AppProvider from './context/AppContext'
 

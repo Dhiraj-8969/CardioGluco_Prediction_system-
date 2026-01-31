@@ -6,26 +6,12 @@ import { AppContext } from "../context/AppContext";
 
 const HeartDiseasePrediction = () => {
   const navigate = useNavigate();
-  const { patient, setResult, url } = useContext(AppContext);
-  const [formData, setFormData] = useState({
-    age: "",
-    sex: "",
-    cp: "",
-    trestbps: "",
-    chol: "",
-    fbs: "",
-    restecg: "",
-    thalach: "",
-    exang: "",
-    oldpeak: "",
-    slope: "",
-    ca: "",
-    thal: "",
-  });
+  const { patient, setResult, url, HeartFormData, setHeartFormData } = useContext(AppContext);
+  
 
   // Handle input change
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setHeartFormData({ ...HeartFormData, [e.target.name]: e.target.value });
   };
 
   // Submit form
@@ -34,7 +20,7 @@ const HeartDiseasePrediction = () => {
     try {
       const response = await axios.post(
         `${url}/predict/heart`,
-        formData
+        HeartFormData
       );
       const result = response.data;
       setResult(result);
@@ -78,7 +64,7 @@ const HeartDiseasePrediction = () => {
             <input
               type="number"
               name="age"
-              value={formData.age}
+              value={HeartFormData.age}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="Enter age (0-120 years)"
@@ -93,7 +79,7 @@ const HeartDiseasePrediction = () => {
             <label className="block text-gray-600 mb-1 font-semibold">Gender</label>
             <select
               name="sex"
-              value={formData.sex}
+              value={HeartFormData.sex}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               required
@@ -111,7 +97,7 @@ const HeartDiseasePrediction = () => {
             </label>
             <select
               name="cp"
-              value={formData.cp}
+              value={HeartFormData.cp}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               required
@@ -132,7 +118,7 @@ const HeartDiseasePrediction = () => {
             <input
               type="number"
               name="trestbps"
-              value={formData.trestbps}
+              value={HeartFormData.trestbps}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="60–250 mmHg"
@@ -150,7 +136,7 @@ const HeartDiseasePrediction = () => {
             <input
               type="number"
               name="chol"
-              value={formData.chol}
+              value={HeartFormData.chol}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="100–600 mg/dL"
@@ -167,7 +153,7 @@ const HeartDiseasePrediction = () => {
             </label>
             <select
               name="fbs"
-              value={formData.fbs}
+              value={HeartFormData.fbs}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               required
@@ -185,7 +171,7 @@ const HeartDiseasePrediction = () => {
             </label>
             <select
               name="restecg"
-              value={formData.restecg}
+              value={HeartFormData.restecg}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               required
@@ -205,7 +191,7 @@ const HeartDiseasePrediction = () => {
             <input
               type="number"
               name="thalach"
-              value={formData.thalach}
+              value={HeartFormData.thalach}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="30–220 bpm"
@@ -222,7 +208,7 @@ const HeartDiseasePrediction = () => {
             </label>
             <select
               name="exang"
-              value={formData.exang}
+              value={HeartFormData.exang}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               required
@@ -242,7 +228,7 @@ const HeartDiseasePrediction = () => {
               type="number"
               step="0.1"
               name="oldpeak"
-              value={formData.oldpeak}
+              value={HeartFormData.oldpeak}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="0.0–6.0"
@@ -259,7 +245,7 @@ const HeartDiseasePrediction = () => {
             </label>
             <select
               name="slope"
-              value={formData.slope}
+              value={HeartFormData.slope}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               required
@@ -279,7 +265,7 @@ const HeartDiseasePrediction = () => {
             <input
               type="number"
               name="ca"
-              value={formData.ca}
+              value={HeartFormData.ca}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               placeholder="0–3"
@@ -296,7 +282,7 @@ const HeartDiseasePrediction = () => {
             </label>
             <select
               name="thal"
-              value={formData.thal}
+              value={HeartFormData.thal}
               onChange={handleChange}
               className="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-400"
               required
